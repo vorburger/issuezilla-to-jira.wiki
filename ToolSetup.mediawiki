@@ -1,0 +1,36 @@
+= Issuezilla 2 JIRA Tool Set-Up =
+
+== Prequisites ==
+
+* JIRA administrative Web Login
+* JIRA Jelly enabled, by appending  "-Djira.jelly.on=true" to JAVA_OPTS in setenv.sh as described on http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-EnablingJelly
+* JIRA host OS local file system access to transfer the import script and attachments
+* java.net issuezilla XML feed CGI URL (see e.g. https://java-net.dev.java.net/issues/show_bug.cgi?id=709)
+* issuezilla2jira jelly-generator-*-jar-with-dependencies.jar... 
+
+== JIRA JVM Configurations ==
+
+It appears that a Jelly-based import of a java.net Issuezilla project is a fairly heap intensive operation for JIRA.
+
+So to avoid JIRA OutOfMemory issues during the import, it is highly recommended that you:
+
+* add "-server" and change -Xmx from 256m to e.g. 768m as described on http://confluence.atlassian.com/display/JIRA/Increasing+JIRA+memory (I'd leave the -Xms128m as is)
+* run Tomcat under a Java v6 JVM (note: the 64bit-only 1.6 JVM on Mac OS X seems to be OK for JIRA)
+* keep an eye on your /secure/admin/jira/ViewMemoryInfo.jspa page during the lengthy Jelly import
+* if still running into problems, try switching JIRA's default hsqldb over to another DB like e.g. mysql (for the Mifos project test migration this was NOT required)
+
+== Download Issuezilla XML & Attachments, and generate Jelly ==
+
+Get the issuezilla-to-jira jelly-generator (this project) tool.
+
+For now, just check-out it out from SVN @ https://svn.kenai.com/svn/issuezilla-to-jira~issuezilla-jira-svn/trunk/jelly-generator and run mvn package to get the jelly-generator-*-jar-with-dependencies.JAR in the target directory. (''TBD: Publish JAR somewhere and provide direct download, e.g. Maven repo?'')
+
+# java -jar jelly-generator-*-jar-with-dependencies.jar
+# java -jar jelly-generator-*-jar-with-dependencies.jar downloadXML dir/ {java.net-ProjectName} {java.net-uid} {java.net-pwd} {java.net-CGI}
+# java -jar jelly-generator-*-jar-with-dependencies.jar downloadAttachments dir/
+# java -jar jelly-generator-*-jar-with-dependencies.jar jelly dir/ {JIRA-ProjectName} {JIRA-AdminUID} {JIRA-ProjectLeadUID}
+
+
+== Next ==
+
+Now go to [[JIRASetup]] to see how to get the generated Jelly scripts into JIRA!
