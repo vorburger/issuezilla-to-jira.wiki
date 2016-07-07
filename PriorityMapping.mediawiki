@@ -1,0 +1,34 @@
+=Priority Mapping=
+
+Please note that these mappings are based on the java.net Issue Tracker resolutions. Other IssueZilla/Issue Tracker instances may differ.
+
+==Mapping==
+{| - border="1"
+!IssueZilla
+!JIRA
+|-
+|P1
+|Blocker
+|-
+|P2
+|Critical
+|-
+|P3
+|Major
+|-
+|P4
+|Minor
+|-
+|P5
+|Trivial
+|}
+JIRA items in italics do not exist in default JIRA configuration and need to be created.
+
+==See Also==
+* [[Resolution Mapping]]
+* [[Status Mapping]]
+* [[Issue Type Mapping]]
+* [[Workflow Transition Mapping]]
+* [[Field Mapping]]
+
+[[Category:Mapping]]
