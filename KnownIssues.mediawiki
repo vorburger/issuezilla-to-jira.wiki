@@ -1,0 +1,15 @@
+= Known Issues =
+
+== Issues that would be nice to fix ==
+
+* JIRA issue will not have Summary changes reflected (JiraIssue.java getWorkflowTransitions() would have to handle field name short_desc
+* JIRA issue will not have Target milestone changes reflected (JiraIssue.java getWorkflowTransitions() would have to handle field name target_milestone)
+* Target milestone currently discarded, see [[FieldMapping#Target_Milestone]]. - Should be JIRA Fix Version?
+
+== Non-Issues ==
+* Votes lost, see [[FieldMapping#Votes]]
+* Cc lost, see [[FieldMapping#CC]] (should be JIRA Watchers, but not possible; could be made to go into custom field easily, but that's kind of useless as with that no JIRA notification)
+* QA Contact currently discarded, see [[FieldMapping#QA_Contact]] (could be mapped to a custom field if anybody needs this)
+* Keywords currently discarded, see [[FieldMapping#Keywords]]. - Should be JIRA Tags (seen elsewhere, how to activate) ?
+* Status Whiteboard currently discarded, see [[FieldMapping#Status_Whiteboard]] (could be mapped to a custom field if anybody needs this)
+* JIRA issue transitions have no dates and are all done after the comments, so in e.g. a JIRA issue's All tab status change events are not in the right place time-wise (this may be a JIRA Jelly Tags problem, difficult to address?)
