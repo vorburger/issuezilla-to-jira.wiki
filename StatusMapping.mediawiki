@@ -1,0 +1,37 @@
+=Status Mapping=
+
+Please note that these mappings are based on the java.net Issue Tracker resolutions. Other IssueZilla/Issue Tracker instances may differ.
+
+==Mapping==
+{| - border="1"
+!IssueZilla
+!JIRA
+|-
+|NEW
+|New
+|-
+|RESOLVED
+|Resolved
+|-
+|STARTED
+|In Progress
+|-
+|REOPENED
+|Reopened
+|-
+|CLOSED
+|Closed
+|-
+|VERIFIED
+|''Verified''
+|}
+JIRA items in italics do not exist in default JIRA configuration and need to be created.
+
+==See Also==
+* [[Resolution Mapping]]
+* [[Priority Mapping]]
+* [[Issue Type Mapping]]
+* [[Workflow Transition Mapping]]
+* [[Field Mapping]]
+
+[[Category:Mapping]]
