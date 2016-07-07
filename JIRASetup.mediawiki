@@ -1,0 +1,61 @@
+= First Import JIRA Set-Up =
+
+[[ToolSetup]] describes what needs to be done before you can start here..
+
+You need to do some manual set-up on a freshly installed / empty JIRA before being able to run the generated Jelly scripts in a certain order. The settings documented on this page can be changed again later on in JIRA, but for the import, these are needed as described here so that the Jelly migration scripts finds what it needs.
+
+A note before we start: When "running" *-jelly.xml scripts, it's best to use the "Jelly Script file path" option to just point to the file, if you have physical local filesystem access, rather than cut-and-pasting huge chunks of XML into the browser textbox. JIRA will process the whole thing, though the page loading may time out - in that case, you can find any error messages, etc. in the JIRA logs. The Jelly Runner Web UI will also show details in Extra Information (you have to click on SHOW); in order to make those XML formatted error messages more easily readable, you may want to copy/paste the error messages into your favorite XML editor and auto-format them.
+
+OK, ready? Go, in the Administration menu section:
+
+# Do NOT CONFIGURE a mail server yet to avoid your users getting spammed (until To Do below is documented)
+# Need administrative user, call it best "admin" (could be something else, it's a parameter to the tool, but call it "admin")
+# Global Settings / General Configuration / Allow unassigned issues: ON
+# Via the Administration / Options & Settings / Jelly Runner, run the jira-users-and-groups-jelly.xml. That will do some CreateUser, CreateGroup and you'll see users created. If you are using e.g. Atlassian Crowd, you probably don't need to create users, and can skip this step.
+# Via the Administration / Schemes, Workflow Schemes, View Workflows, copy the "jira" read-only default JIRA system Workflow, name it {yourProjectJIRAName}.
+## Steps, Transition "Start Progress", Conditions, DELETE "Only the assignee of the issue can execute this transition."
+## Do the same (DELETE Conditions) for all Transitions
+# Schemes, Workflow Schemes, add workflow scheme, name it {yourProjectJIRAName}.  Assign a workflow to an issue type for this scheme, Issue Type: All Unassigned Issue Types, Workflow: {yourProjectJIRAName}.
+# Workflow statuses, steps & transitions:
+##  Schemes, Workflow Schemes, click on workflow (not scheme, workflow on right hand) Unassigned Types: {yourProjectJIRAName}, and: Add New Step, create: "Verified"
+## Again Schemes, Workflow Schemes, click on workflow (not scheme, workflow on right hand) Unassigned Types: {yourProjectJIRAName}, and: Add New Step, Step Name: "Verified", Linked Status: "Verified"
+## For Step "Resolved", Add Transition, Transition Name: "Verify Issue", Destination Step: "Verified", Transition View: "No View for Transition"
+## For Step "Reopened", Add Transition, Transition Name: "Stop Progress", Destination Step: "Verified", Transition View: "No View for Transition"
+## For Step "Verified", Add Transition, Transition Name: "Close Issue", Destination Step: "Closed", Transition View: "No View for Transition"
+## For Step "Verified", Add Transition, Transition Name: "Reopen Issue", Destination Step: "Reopened", Transition View: "No View for Transition"
+# Go to Resolutions and add a new Resolution, "Postponed".
+# Download and install the [http://confluence.atlassian.com/display/JIRAEXT/JIRA+Watcher+Field JIRA Watcher Field] custom field plugin (to do - add modified source/jar for JIRA 4)
+# Create two custom fields (in this order), named:
+## URL, using the 'URL' field type if you are SURE that your java.net projects bugs ALL have valid URLs, otherwise use the 'Text Field (< 255 characters)' type). Because the java.net issuezilla does not validate URLs, but JIRA does, you'll run into rejected values otherwise ("input Error for field "customfield_10000" : Not a valid URL").
+## Watchers, using the Watchers field type
+# Go to Issue Linking and activate it. Add two issue link types:
+## Dependency - outward description: depends on, inward description: is blocking
+## Duplicate - outward description: duplicates, inward description: is duplicated by
+# Now run the jira-newproject.jelly.xml (via the Options & Settings / Jelly Runner). That will do some CreateProject stuff, and you see your new JIRA project already - but empty.
+# Edit the newly created project: Default Assignee: Unassigned
+# Edit the newly created project: Workflow Scheme select, Scheme: {yourProjectJIRAName}.
+# Edit the newly created project: Issue Type Scheme:  Default Issue Type Scheme, Select. 
+## (*) Create a new scheme and associate with current project 
+## Select All in Issue Types for Scheme
+## Edit
+## Add New Issue Type, Name: "Patch"
+## Add
+## Save
+# Now run the jira-issues-jelly.xml (via the Options & Settings / Jelly Runner). This will also import all the attachments; as the attachments are stored as individual files in the filesystem next to the jira-attachments-jelly.xml, note that if you e.g. moved the XML from one host to another, you'll have to rpl the directory path to the target system where JIRA is running. This last step will run for a LONG time... you'll get an error if there were problems (see note on top), or if everything worked, you're almost done! (If it completes successfully, you should see out like this: 
+  &lt;JiraJelly xmlns:jira='jelly:com.atlassian.jira.jelly.enterprise.JiraTagLib' xmlns:j='jelly:core' xmlns:sql='jelly:sql'&gt;
+    &lt;issues&gt;
+      &lt;issue dest-id='12345' src-id='1' src-key='TEST-1' dest-key='TEST-1'/&gt;
+      &lt;issue dest-id='12346' src-id='2' src-key='TEST-2' dest-key='TEST-2'/&gt;)
+
+To Do: Check notification scheme? Avoid users getting spammed during migration.
+
+To Do: Introduce parameter to switch on (for real) / off (for test) the CreateUser's sendEmail.
+
+To Do: Introduce option for Watchers (and uncomment custom fields in issues template), and document that it's optional (as the  JIRA Watcher Field plug-in does not work on JIRA 4.0)
+
+=Re-importing=
+
+If you need to re-import issues, e.g. because you've made an error in steps above, or simply want to "refresh" (e.g. after tests, you have to redo it to get your latest issues from the source, before switching production over), you don't have to redo all of the above.  Instead, just:
+# Delete the project (right-hand side of Administration > Projects)
+# Delete the Permission Scheme created for the project
+# Follow the steps above starting with Run the jira-newproject.jelly.xml ... (but pick the now already existing Issue Type Scheme)
