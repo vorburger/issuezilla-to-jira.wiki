@@ -1,0 +1,287 @@
+__TOC__
+
+=Field Mapping=
+
+Please note that these mappings are based on the java.net Issue Tracker resolutions. Other IssueZilla/Issue Tracker instances may differ.
+
+==IssueZilla XML==
+XML dumps are enclosed in the following tag:
+<pre name="xml">
+<issue status_code="200" status_message="OK">
+...
+</issue>
+</pre>
+
+==Mapping==
+===ID===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <issue_id>3580</issue_id>
+</pre>
+* '''JIRA Field''': Should correspond to ''issueKey'', when combined with ''project-key''
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue, others]
+===Status===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <issue_status>REOPENED</issue_status>
+</pre>
+* '''JIRA Field''': ''Status'', but is not specified directly - instead, activity records for status changes are recorded as workflow transitions.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ATransitionWorkflow jira:TransitionWorkflow]
+===Priority===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <priority>P3</priority>
+</pre>
+* '''JIRA Field''': ''Priority''
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Resolution===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <resolution>DUPLICATE</resolution>
+</pre>
+* '''JIRA Field''': ''Resolution'', but is not specified directly - instead, activity records for resolutions are recorded as workflow transitions.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ATransitionWorkflow jira:TransitionWorkflow]
+===Component===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <component>hudson</component>
+</pre>
+* '''JIRA Field''': In the case of Hudson (and presumably other projects migrating from the shared java.net issue tracker), this will actually map to ''Product''.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Version===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <version>current</version>
+</pre>
+* '''JIRA Field''': ''Versions''
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Platform===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <rep_platform>All</rep_platform>
+</pre>
+* '''JIRA Field''': Along with '''OS''', could be used for ''Environment''.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Assignee===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <assigned_to>kaxelson</assigned_to>
+</pre>
+* '''JIRA Field''': ''Assignee'', but will actually be set from activity tags for assignment.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3AAssignIssue jira:AssignIssue]
+===Updated Time===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <delta_ts>20090708164327</delta_ts>
+</pre>
+* '''JIRA Field''': ''Updated''
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Subcomponent===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <subcomponent>subversion</subcomponent>
+</pre>
+* '''JIRA Field''': In the case of Hudson (and presumably other projects migrating from the shared java.net issue tracker), this will actually map to ''Component''.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Reporter===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <reporter>kaxelson</reporter>
+</pre>
+* '''JIRA Field''': ''Reporter''
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Target Milestone===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <target_milestone>milestone 1</target_milestone>
+</pre>
+* '''JIRA Field''': Currently, will be discarded.
+* '''Relevant Jelly Tag''': n/a
+===Issue Type===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <issue_type>DEFECT</issue_type>
+</pre>
+* '''JIRA Field''': ''IssueType''
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Creation Time===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <creation_ts>2009-04-27 13:35:08</creation_ts>
+</pre>
+* '''JIRA Field''': ''Created''
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===QA Contact===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <qa_contact>issues@hudson</qa_contact>
+</pre>
+* '''JIRA Field''': Currently discarded.
+* '''Relevant Jelly Tag''': n/a
+===Status Whiteboard===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <status_whiteboard>javafx</status_whiteboard>
+</pre>
+* '''JIRA Field''': Currently discarded.
+* '''Relevant Jelly Tag''': n/a
+===URL===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <issue_file_loc>http://www.nabble.com/Disk-space.-td23423803.html</issue_file_loc>
+</pre>
+* '''JIRA Field''': Will be added as a custom field - no default field in JIRA corresponds directly, and it's a nice feature, so we'll keep it.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateCustomField jira:CreateCustomField] for defining the custom field in the first place, and [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue combined with jira:AddCustomFieldValue] for populating.
+===Votes===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <votes>16</votes>
+</pre>
+* '''JIRA Field''': TBD - IssueZilla and JIRA have different methods of allocating votes - IssueZilla allows each user a certain number of votes, and users may assign 0 or more of their allocated votes to any issue. JIRA, on the other hand, allows only one vote per issue, but users may vote for as many issues as they wish. Therefore, there is no possibility of direct translation of votes from one system to the other. The current plan (for the Hudson migration) is to get our hands on the actual user vote data (the XML dumps of issues only record total votes for an issue, not who voted or how many votes from which user, etc), and then for each issue to which a given user has allocated one or more votes, that issue will get a vote in JIRA from that user. This will have be done through other scripting means, though, since no Jelly tag has the ability to set votes.
+* '''Relevant Jelly Tag''': No relevant tag - however, [https://developer.atlassian.com/jira/browse/JCLI-36 JCLI-36] has been opened with Atlassian, requesting this functionality be made available through the JIRA CLI.
+===Operating System===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <op_sys>All</op_sys>
+</pre>
+* '''JIRA Field''': Along with '''Platform''', can be recorded in ''Environment''.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Summary===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <short_desc>Workspace deleted when subversion checkout happens</short_desc>
+</pre>
+* '''JIRA Field''': ''Summary''
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ACreateIssue jira:CreateIssue]
+===Keywords===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <keywords/>
+</pre>
+* '''JIRA Field''': Currently discarded.
+* '''Relevant Jelly Tag''': n/a
+===CC===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <cc>kev009</cc>
+</pre>
+* '''JIRA Field''': Corresponds to JIRA's watchers. 
+* '''Relevant Jelly Tag''': No Jelly tag exists to add watchers to an issue in JIRA. However, [https://developer.atlassian.com/jira/browse/JCLI-35 JCLI-35] has been opened with Atlassian, requesting this functionality be made available through the JIRA CLI. This will still involve some scripting outside of the Jelly tags, but it looks like it'll be simpler to do it through the CLI than any other way.
+===Duplicate===
+* '''IssueZilla XML snippet'''
+(To issue)
+<pre name="xml">
+  <has_duplicates>
+    <issue_id>3634</issue_id>
+    <who>mdonohue</who>
+    <when>2009-05-06 20:24:25</when>
+  </has_duplicates>
+</pre>
+(From issue)
+<pre name="xml">
+  <is_duplicate>
+    <issue_id>3580</issue_id>
+    <who>mdonohue</who>
+    <when>2009-05-06 20:24:25</when>
+  </is_duplicate>
+</pre>
+* '''JIRA Field''': Issue linking needs to be configured for duplication.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ALinkIssue jira:LinkIssue]
+===Blocking/Depends On===
+* '''IssueZilla XML snippet
+(blocking issue)
+<pre name="xml">
+  <blocks>
+    <issue_id>3427</issue_id>
+    <who>kohsuke</who>
+    <when>2009-04-06 15:37:53</when>
+  </blocks>
+</pre>
+(blocked issue)
+<pre name="xml">
+  <dependson>
+    <issue_id>3436</issue_id>
+    <who>kohsuke</who>
+    <when>2009-04-06 15:37:53</when>
+  </dependson>
+</pre>
+* '''JIRA Field''': Issue linking needs to be configured for blocking logic.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ALinkIssue jira:LinkIssue]
+===Description/Comments===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <long_desc>
+   <who>pnyheim</who>
+   <issue_when>2009-04-06 03:54:20</issue_when>
+   <thetext>Please disregard the first patch I uploaded (attachement 648). It was a bit 
+hasty. Use the second one (attachement 650).</thetext>
+  </long_desc>
+</pre>
+* '''JIRA Field''': First long_desc tag (in chronological order, which should probably also be the first in order in the XML dump) will be used as ''Description'' in issue creation. Subsequent tags will be used as comments.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3AAddComment jira:AddComment]
+===Attachments===
+* '''IssueZilla XML snippet'''
+<pre name="xml">
+  <attachment encoding="Base64">
+    <mimetype>text/plain</mimetype>
+    <attachid>648</attachid>
+    <date>2009-04-06 03:20:57</date>
+    <desc>quickfix to remove maven dependency from nunit plugin</desc>
+    <ispatch>1</ispatch>
+    <filename>nunit-remove-maven-dep.patch</filename>
+    <submitter_id>3857</submitter_id>
+    <submitting_username>pnyheim</submitting_username>
+    <data/>
+  <attachment_iz_url>https://hudson.dev.java.net/nonav/issues/showattachment.cgi/648/nunit-remove-maven-dep.patch</attachment_iz_url>
+  </attachment>
+</pre>
+* '''JIRA Field''': Attachments are recorded and stored separately, and related to issues. Attachments will need to be stored on the JIRA server before we actually run the Jelly - probably the script which generates the Jelly should also fetch the existing attachment from the IssueZilla server, and then the attachments should be copied to the JIRA server before the Jelly gets run.
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3AAttachFile jira:AttachFile]
+===Activity===
+* '''IssueZilla XML snippet'''
+(status change)
+<pre name="xml">
+  <activity>
+    <user>scm_issue_link</user>
+    <when>2009-04-06 06:44:20</when>
+    <field_name>issue_status</field_name>
+    <field_desc>Status</field_desc>
+    <oldvalue>STARTED</oldvalue>
+    <newvalue>RESOLVED</newvalue>
+  </activity>
+</pre>
+(setting resolution)
+<pre name="xml">
+  <activity>
+    <user>scm_issue_link</user>
+    <when>2009-04-06 06:44:20</when>
+    <field_name>resolution</field_name>
+    <field_desc>Resolution</field_desc>
+    <oldvalue/>
+    <newvalue>FIXED</newvalue>
+  </activity>
+</pre>
+(assigning to user)
+<pre name="xml">
+  <activity>
+    <user>statlor</user>
+    <when>2009-07-27 10:24:52</when>
+    <field_name>assigned_to</field_name>
+    <field_desc>Assigned to</field_desc>
+    <oldvalue>stephenconnolly</oldvalue>
+    <newvalue>statlor</newvalue>
+  </activity>
+</pre>
+NOTE: There are other activities which can be encountered - setting other fields, adding attachments, etc. But the JIRA Jelly tags don't support recording the history for these changes. Instead, we will just record the current values.
+* '''JIRA Field''': n/a
+* '''Relevant Jelly Tag''': [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3AAssignIssue jira:AssignIssue], [http://confluence.atlassian.com/display/JIRA/Jelly+Tags#JellyTags-jira%3ATransitionWorkflow jira:TransitionWorkflow]
+
+==See Also==
+* [[Resolution Mapping]]
+* [[Status Mapping]]
+* [[Priority Mapping]]
+* [[Issue Type Mapping]]
+* [[Workflow Transition Mapping]]
+* [http://confluence.atlassian.com/display/JIRA/Jelly+Tags JIRA Jelly Tags]
+
+[[Category:Mapping]]
