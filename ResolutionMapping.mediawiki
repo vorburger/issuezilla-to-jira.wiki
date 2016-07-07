@@ -1,0 +1,40 @@
+=Resolution Mapping=
+
+Please note that these mappings are based on the java.net Issue Tracker resolutions. Other IssueZilla/Issue Tracker instances may differ.
+
+==Mapping==
+{| - border="1"
+!IssueZilla
+!JIRA
+|-
+|FIXED
+|Fixed
+|-
+|DUPLICATE
+|Duplicate
+|-
+|WONTFIX
+|Won't Fix
+|-
+|WORKSFORME
+|Can't Reproduce
+|-
+|INVALID
+|Incomplete
+|-
+|LATER
+|''Postponed''
+|-
+|REMIND
+|''Postponed''
+|}
+JIRA items in italics (Postponed) do not exist in default JIRA configuration and need to be created as explained on [[JIRASetup]].
+
+==See Also==
+* [[Status Mapping]]
+* [[Priority Mapping]]
+* [[Issue Type Mapping]]
+* [[Workflow Transition Mapping]]
+* [[Field Mapping]]
+
+[[Category:Mapping]]
