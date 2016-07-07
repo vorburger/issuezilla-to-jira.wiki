@@ -1,0 +1,64 @@
+=Workflow Transition Mapping=
+
+Please note that these mappings are based on the java.net Issue Tracker resolutions. Other IssueZilla/Issue Tracker instances may differ.
+
+==Mapping==
+{| - border="1"
+!IssueZilla
+!JIRA
+|-
+|NEW->STARTED
+|Start Progress (id 4)
+|-
+|NEW->RESOLVED
+|Resolve Issue (id 5)
+|-
+|NEW->REOPENED
+|Start Progress (id 4)
+|-
+|STARTED->RESOLVED
+|Resolve Issue (id 5)
+|-
+|STARTED->NEW
+|Stop Progress (id 301)
+|-
+|RESOLVED->REOPENED
+|Reopen Issue (id 3)
+|-
+|RESOLVED->CLOSED
+|Close Issue (id 701)
+|-
+|RESOLVED->VERIFIED
+|''Verify Issue'' (standard does not apply)
+|-
+|RESOLVED->NEW
+|Reopen Issue (id 3)
+|-
+|REOPENED->RESOLVED
+|Resolve Issue (id 5)
+|-
+|REOPENED->NEW
+|''Stop Progress'' (standard does not apply)
+|-
+|REOPENED->STARTED
+|Start Progress (id 4)
+|-
+|VERIFIED->CLOSED
+|''Close Issue'' (standard does not apply)
+|-
+|VERIFIED->REOPENED
+|''Reopen Issue'' (standard does not apply)
+|-
+|CLOSED->REOPENED
+|Reopen Issue (id 3)
+|}
+JIRA items in italics do not exist in default JIRA configuration and need to be created as explained on [[JIRASetup]]. IDs for standard JIRA workflow transitions are from JIRA 3.13.5 & v4.0, they seem to be fixed and not change between JIRA versions.
+
+==See Also==
+* [[Resolution Mapping]]
+* [[Status Mapping]]
+* [[Priority Mapping]]
+* [[Issue Type Mapping]]
+* [[Field Mapping]]
+
+[[Category:Mapping]]
